@@ -44,12 +44,33 @@ The last stage first trains the multiscale checkpoint. It then starts two contin
 
 This release supports independent retraining. It omits the original model weights, calibration files and internal experiment history. The paper used archived checkpoints and a different software and hardware environment. Fresh runs can produce different numerical results.
 
+## Optional inference patches
+
+The patches in [incremental.py](contrast_fusion/incremental.py) accept aligned NumPy arrays of shape `(batch, 48, 64)` with intensities in [0, 1]. The three inputs below are the observed image, its joint prediction, and the prediction from the earlier reference fusion network. The paired control trained with the multiscale loss is a different model.
+
+```python
+from contrast_fusion.incremental import (
+    protect_flat_regions, blend_strong_scenes, correct_half_shift,
+)
+
+supported = protect_flat_regions(observed, joint_prediction)
+blended = blend_strong_scenes(supported, reference_prediction)
+shift_trial = correct_half_shift(observed, blended)
+# Alternative route from the same first stage, with a higher contrast threshold
+conservative = blend_strong_scenes(supported, reference_prediction, conservative=True)
+conservative_trial = correct_half_shift(observed, conservative)
+```
+
+Use the returned array at the stage you wish to evaluate. The first step relies on the nominal periodic carriers and 2 × 2 sampling grid. The second requires an additional CNN prediction. The last step tests a positive lower-half offset specific to the synthetic generator. A genuine brightness boundary can look like that offset. The first three stages together lost 1.22 percentage points of dark-line retention on the frozen regression set. The alternative branch raises the blend threshold from 0.21 to 0.40 to protect faint contrasts. All stages are optional and the original checkpoints stay unchanged.
+
 ## Reading the results
 
 On the 1,440-image synthetic test, the joint objective reduced blank spatial RMS from 7.36 to 6.83 gray levels and improved dark-line contrast retention from 27.5% to 31.8%. Small connected artifacts became more frequent and overall fidelity declined. For detection at known positions with a 10% false-positive ceiling, the paired 95% interval for the change included zero on both test sets. This observer assumes known position and polarity.
 
+On the final 2,160-image synthetic split, the conservative branch reduced MSE by 13.3% compared with the joint model alone. Blank spatial RMS fell from 6.72 to 5.92 gray levels. Dark-line retention stayed at 32.41%, and bright-line retention fell from 38.29% to 38.07%. These results depend on the simulator and archived weights. The code leaves the choice of patch to the caller.
+
 ## Citation and licensing
 
-See [CITATION.cff](CITATION.cff) for the software and preprint citation. Code version 1.0.0 accompanies preprint version 1.0.
+See [CITATION.cff](CITATION.cff) for the software and preprint citation. Code version 1.1.0 accompanies preprint version 1.0 and adds the optional inference patches to version 1.0.0.
 
 The source is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). See the [required notice](NOTICE). For commercial use outside the permitted purposes, request a separate license directly from [Cristian Camargo Filho](https://cristiancamargo.com/). The paper and its original figures use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

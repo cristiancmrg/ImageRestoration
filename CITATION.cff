@@ -5,7 +5,7 @@ title: "ImageRestoration"
 authors:
   - family-names: Camargo
     given-names: Cristian
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-13
 license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
 repository-code: "https://github.com/cristiancmrg/ImageRestoration"
