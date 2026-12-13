@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the methods and cite this version when using the software."
+type: software
+title: "ImageRestoration"
+authors:
+  - family-names: Camargo
+    given-names: Cristian
+version: "1.0.0"
+date-released: 2026-12-13
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+repository-code: "https://github.com/cristiancmrg/ImageRestoration"
+preferred-citation:
+  type: unpublished
+  title: "Constraining false structure in blind grayscale restoration"
+  authors:
+    - family-names: Camargo
+      given-names: Cristian
+  year: 2026
+  version: "1.0"
+  notes: "Preprint"
