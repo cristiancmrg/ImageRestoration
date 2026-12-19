@@ -1,0 +1,4 @@
+[submodule "atlas"]
+	path = atlas
+	url = https://github.com/cristiancmrg/image-restoration-atlas.git
+	branch = main

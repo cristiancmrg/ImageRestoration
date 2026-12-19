@@ -4,6 +4,12 @@ Research code for **Constraining false structure in blind grayscale restoration*
 
 A denoiser can smooth away a thin stroke or draw a plausible one on a blank field. This implementation measures both failures on synthetic grayscale images. It combines two frozen CNNs, a ridge estimate and a two-resolution residual network. Two supervised terms penalize variation in a known background and errors in the local signed contrast of a labeled line.
 
+## Explore the restoration atlas
+
+[Open the interactive atlas](https://cristiancamargo.com/research/image-restoration/atlas/) or [browse its standalone repository](https://github.com/cristiancmrg/image-restoration-atlas). Follow the original network and compare measured microscopy inputs, reconstructions and a 42-frame reference. The [first preprint](https://doi.org/10.5281/zenodo.25163957) and the [repeated-frame follow-up](https://doi.org/10.5281/zenodo.25397957) cover different experiments. The atlas labels the subsequent work as exploratory.
+
+To open the pinned version locally, run `git submodule update --init -- atlas` and open `atlas/index.html`. The Python tests run independently. See [the atlas notices](https://github.com/cristiancmrg/image-restoration-atlas/blob/main/NOTICE) for the separate terms covering code, preprints and FMD-derived material.
+
 ## Try the penalties
 
 Use Python 3.12 with [uv](https://docs.astral.sh/uv/). The example and tests run on the CPU without downloaded images or pretrained weights.
